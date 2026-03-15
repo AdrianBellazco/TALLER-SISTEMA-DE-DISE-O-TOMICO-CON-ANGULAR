@@ -1,3 +1,66 @@
 <dsb-container-atom title="Navbar" >
     <dsb-navbar-organism [navbarConfig]="navbarConfig"></dsb-navbar-organism>
 </dsb-container-atom>
+
+<dsb-container-atom title="User Form Organism">
+
+<section class="d-flex flex-column gap-3">
+
+@for(form of userForms; track form){
+
+<!-- Username Field -->
+
+<div class="mb-3">
+
+<label [for]="form.usernameId" class="form-label">
+{{form.usernameLabel}}
+</label>
+
+<input
+type="text"
+class="form-control"
+[id]="form.usernameId"
+[placeholder]="form.usernamePlaceholder">
+
+<div class="form-check mt-2">
+
+<input
+class="form-check-input"
+type="checkbox"
+[id]="form.usernameId + '-checkbox'">
+
+<label
+class="form-check-label"
+[for]="form.usernameId + '-checkbox'">
+
+{{form.rememberLabel}}
+
+</label>
+
+</div>
+
+</div>
+
+<!-- Search Field -->
+
+<div class="d-flex gap-2">
+
+<input
+type="text"
+class="form-control"
+[placeholder]="form.searchPlaceholder">
+
+<dsb-button-atom
+[text]="'Submit'"
+[type]="'primary'"
+[idButton]="form.buttonId"
+(clicker)="onSubmit(form.buttonId)">
+</dsb-button-atom>
+
+</div>
+
+}
+
+</section>
+
+</dsb-container-atom>

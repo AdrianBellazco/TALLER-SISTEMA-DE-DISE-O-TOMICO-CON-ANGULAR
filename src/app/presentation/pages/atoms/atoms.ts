@@ -1,5 +1,9 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
+
+import { InputAtom } from './interface/input-atom.interface';
+import { CheckboxAtom } from './interface/checkbox-atom.interface';
+
 import {
   BadgeAtom,
   BadgeType,
@@ -11,6 +15,7 @@ import {
 } from '@brejcha13320/design-system-bootstrap';
 
 @Component({
+  standalone: true,
   templateUrl: './atoms.html',
   imports: [
     BadgeAtom,
@@ -21,7 +26,8 @@ import {
   ],
 })
 export class Atoms {
-  badges: { type: BadgeType, typeText: BadgeTypeText}[] = [
+
+  badges: { type: BadgeType, typeText: BadgeTypeText }[] = [
     { type: 'primary', typeText: 'text-white' },
     { type: 'secondary', typeText: 'text-white' },
     { type: 'success', typeText: 'text-white' },
@@ -32,7 +38,7 @@ export class Atoms {
     { type: 'dark', typeText: 'text-white' },
   ];
 
-  buttons: { type: ButtonType, idButton: string}[] = [
+  buttons: { type: ButtonType, idButton: string }[] = [
     { type: 'primary', idButton: 'idButttonPrimary' },
     { type: 'secondary', idButton: 'idButttonSecondary' },
     { type: 'success', idButton: 'idButttonSuccess' },
@@ -49,9 +55,26 @@ export class Atoms {
     { name: 'bell', size: 3 },
     { name: 'android', size: 4 },
     { name: 'ban', size: 5 },
-  ]
+  ];
 
-  onClick(idButton: string){
+  // ÁTOMO INPUT
+  inputs: InputAtom[] = [
+    {
+      id: 'username',
+      label: 'Username',
+      placeholder: 'Enter username'
+    }
+  ];
+
+  // ÁTOMO CHECKBOX
+  checkboxes: CheckboxAtom[] = [
+    {
+      id: 'remember',
+      label: 'Remember me'
+    }
+  ];
+
+  onClick(idButton: string) {
     alert(`Click en el Boton ${idButton}`);
   }
 

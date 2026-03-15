@@ -9,3 +9,71 @@
     <dsb-nav-link-molecule [navLinks]="navLinks">
     </dsb-nav-link-molecule>
 </dsb-container-atom>
+
+<dsb-container-atom title="Form Field Molecule">
+
+<section class="d-flex flex-column gap-3">
+
+@for(field of formFields; track field){
+
+<div class="mb-3">
+
+<label [for]="field.id" class="form-label">
+{{field.label}}
+</label>
+
+<input
+type="text"
+class="form-control"
+[id]="field.id"
+[placeholder]="field.placeholder">
+
+<div class="form-check mt-2">
+
+<input
+class="form-check-input"
+type="checkbox"
+[id]="field.id + '-checkbox'">
+
+<label
+class="form-check-label"
+[for]="field.id + '-checkbox'">
+
+{{field.checkboxLabel}}
+
+</label>
+
+</div>
+
+</div>
+
+}
+
+</section>
+
+</dsb-container-atom>
+
+<dsb-container-atom title="Search Field Molecule">
+
+<section class="d-flex gap-3">
+
+@for(search of searchFields; track search){
+
+<input
+type="text"
+class="form-control"
+[placeholder]="search.placeholder"
+[id]="search.id">
+
+<dsb-button-atom
+[text]="'Search'"
+[type]="'primary'"
+[idButton]="search.buttonId"
+(clicker)="onSearch(search.buttonId)">
+</dsb-button-atom>
+
+}
+
+</section>
+
+</dsb-container-atom>

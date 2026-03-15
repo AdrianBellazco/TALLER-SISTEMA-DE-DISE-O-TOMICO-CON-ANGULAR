@@ -1,12 +1,28 @@
 import { Component } from '@angular/core';
-import { ContainerAtom, NavbarConfig, NavbarOrganism } from '@brejcha13320/design-system-bootstrap';
+import { CommonModule } from '@angular/common';
+
+import {
+  ContainerAtom,
+  NavbarConfig,
+  NavbarOrganism,
+  ButtonAtom
+} from '@brejcha13320/design-system-bootstrap';
+
+import { UserFormOrganism } from './interfaces/user-form-organism.interface';
 
 @Component({
   selector: 'app-organisms',
+  standalone: true,
   templateUrl: './organisms.html',
-  imports: [NavbarOrganism, ContainerAtom],
+  imports: [
+    CommonModule,
+    NavbarOrganism,
+    ContainerAtom,
+    ButtonAtom
+  ],
 })
 export class Organisms {
+
   navbarConfig: NavbarConfig = {
     title: 'Taller Sistema de Diseño',
     iconConfig: {
@@ -18,5 +34,21 @@ export class Organisms {
       { text: 'Moléculas', url: '/molecules' },
       { text: 'Organismos', url: '/organisms' },
     ]
+  };
+
+  userForms: UserFormOrganism[] = [
+    {
+      usernameId: 'username',
+      usernameLabel: 'Username',
+      usernamePlaceholder: 'Enter username',
+      rememberLabel: 'Remember me',
+      searchPlaceholder: 'Search...',
+      buttonId: 'submitButton'
+    }
+  ];
+
+  onSubmit(id: string) {
+    alert(`Form submitted: ${id}`);
   }
+
 }
